@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 50px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Order Summary:</h2>
+        <p id="name"></p>
+        <p id="variant"></p>
+        <p id="quantity"></p>
+        <p id="totalAmount"></p>
+        <p id="pickup"></p>
+        <p id="address"></p>
+        <p>Thank you for shopping BaryoBubble Products! pasoap soap namo!</p>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <script>
+        // Helper to read cookies
+        function getCookie(name) {
+            let keyEq = name + "=";
+            let cookies = document.cookie.split(";");
+            for (let i = 0; i < cookies.length; i++) {
+                let c = cookies[i].trim();
+                if (c.indexOf(keyEq) === 0) {
+                    return c.substring(keyEq.length);
+                }
+            }
+            return "";
+        }
+
+        // Retrieve stored values
+        let name = getCookie("name"); // Customer Name from cookie
+        let variant = localStorage.getItem("product"); // Product from localStorage
+        let quantity = parseInt(localStorage.getItem("quantity"), 10);
+        let pickup = localStorage.getItem("pickup");
+        let address = localStorage.getItem("address");
+
+        // Product mapping (must match index.html)
+        let price = 0;
+        let prodName = "";
+
+        if (variant === "value1") {
+            price = 10.29;
+            prodName = "BaryoBubble Lemongrass Bar Soap (100g – ₱10.29)";
+        } else if (variant === "value2") {
+            price = 30.99;
+            prodName = "BaryoBubble Lemongrass Effervescent Tablets (10 tablets – ₱30.99)";
+        } else if (variant === "value3") {
+            price = 10.29;
+            prodName = "BaryoBubble Guava Leaves Bar Soap (100g – ₱10.29)";
+        } else if (variant === "value4") {
+            price = 30.99;
+            prodName = "BaryoBubble Guava Leaves Effervescent Tablets (10 tablets – ₱30.99)";
+        }
+
+        // Display summary
+        document.getElementById("name").innerText = "Name: " + name;
+        document.getElementById("variant").innerText = "Product Name: " + prodName;
+        document.getElementById("quantity").innerText = "Quantity: " + quantity;
+        document.getElementById("totalAmount").innerText = "Total Amount: ₱" + (quantity * price).toFixed(2);
+        document.getElementById("pickup").innerText = "Pick-Up Method: " + pickup;
+
+        if (pickup === "Delivery") {
+            document.getElementById("address").innerText = "Address: " + address;
+        } else {
+            document.getElementById("address").innerText = "Address: N/A";
+        }
+
+        // Back button handler
+        function goBack() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
